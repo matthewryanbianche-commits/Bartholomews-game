@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Catch the Star</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.2/p5.min.js"></script>
+  <style>
+    body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #000; }
+    canvas { border: 2px solid #fff; }
+  </style>
+</head>
+<body>
+<script>
+let basketX, basketY, starX, starY, starSpeed, score, gameOver;
+
+function setup() {
+  createCanvas(400, 600);
+  basketX = width / 2;
+  basketY = height - 50;
+  starX = random(width);
+  starY = 0;
+  starSpeed = 5;
+  score = 0;
+  gameOver = false;
+}
+
+function draw() {
+  background(0);
+  
+  if (!gameOver) {
+    // Move basket with mouse
+    basketX = mouseX;
+    basketX = constrain(basketX, 25, width - 25);
+    
+    // Draw basket
+    fill(100, 100, 255);
+    rect(basketX - 25, basketY, 50, 20);
+    
+    // Update and draw star
+    starY += starSpeed;
+    fill(255, 255, 0);
+    ellipse(starX, starY, 20, 20);
+    
+    // Check if star is caught
+    if (starY > basketY && starY < basketY + 20 && starX > basketX - 25 && starX < basketX + 25) {
+      score += 1;
+      starX = random(width);
+      starY = 0;
+      starSpeed += 0.2;
+    }
+    
+    // Check if star hits bottom
+    if (starY > height) {
+      gameOver = true;
+    }
+    
+    // Display score
+    fill(255);
+    textSize(20);
+    textAlign(LEFT);
+    text('Score: ' + score, 10, 30);
+  } else {
+    // Game over screen
+    fill(255);
+    textSize(32);
+    textAlign(CENTER);
+    text('Game Over!', width / 2, height / 2);
+    text('Score: ' + score, width / 2, height / 2 + 40);
+    textSize(20);
+    text('Click to Restart', width / 2, height / 2 + 80);
+  }
+}
+
+function mousePressed() {
+  if (gameOver) {
+    score = 0;
+    starX = random(width);
+    starY = 0;
+    starSpeed = 5;
+    gameOver = false;
+  }
+}
+</script>
+</body>
+</html>
